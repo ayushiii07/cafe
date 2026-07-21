@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Artisanal Hearth | Handcrafted Coffee & Slow Living</title>
+
+  <!-- Google Caslon and Sans Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Material Symbols Outlined for Clean Interface Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+
+  <!-- Core Tailwind CSS & Custom Stylesheet -->
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body class="bg-background text-on-background font-sans antialiased overflow-x-hidden selection:bg-secondary-container selection:text-on-secondary-container">
+
+  <!-- 1. Top Glassmorphism Sticky AppBar -->
+  <header class="fixed top-0 left-0 w-full z-40 glass-nav border-b border-outline-variant/10 shadow-[0_2px_15px_rgba(45,30,23,0.03)]">
+    <div class="flex justify-between items-center w-full px-6 py-4 max-w-[1200px] mx-auto">
+      
+      <!-- Logo and Brand name -->
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-on-primary transition-transform duration-300 group-hover:rotate-12 shadow-md">
+          <span class="material-symbols-outlined text-lg">local_cafe</span>
+        </div>
+        <div>
+          <span class="font-serif text-xl font-bold tracking-tight text-primary block leading-none">Artisanal Hearth</span>
+          <span class="text-[10px] font-sans font-bold uppercase tracking-widest text-secondary block mt-1">Coffee & Bakery</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Menu -->
+      <nav class="hidden md:flex items-center gap-8">
+        <a href="#about" class="font-sans text-sm font-semibold text-on-surface-variant hover:text-primary transition-colors py-1 relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-secondary after:transition-all hover:after:w-full">About</a>
+        <a href="#menu" class="font-sans text-sm font-semibold text-on-surface-variant hover:text-primary transition-colors py-1 relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-secondary after:transition-all hover:after:w-full">Our Menu</a>
+        <a href="#gallery" class="font-sans text-sm font-semibold text-on-surface-variant hover:text-primary transition-colors py-1 relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-secondary after:transition-all hover:after:w-full">Gallery</a>
+        <a href="#commitment" class="font-sans text-sm font-semibold text-on-surface-variant hover:text-primary transition-colors py-1 relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-secondary after:transition-all hover:after:w-full">Commitment</a>
+        <a href="#contact-section" class="font-sans text-sm font-semibold text-on-surface-variant hover:text-primary transition-colors py-1 relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-secondary after:transition-all hover:after:w-full">Reserve</a>
+      </nav>
+
+      <!-- Right Header Actions (Live hours check + Visit button) -->
+      <div class="flex items-center gap-4">
+        <!-- Dynamic Live Hours Status Check -->
+        <div id="live-status-badge" class="hidden sm:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold shadow-sm transition-all duration-300">
+          <span id="live-status-indicator" class="w-2 h-2 rounded-full"></span>
+          <span id="live-status-text">Checking Hours...</span>
+        </div>
+
+        <a href="#contact-section" class="bg-primary hover:bg-primary-container text-on-primary px-6 py-2.5 rounded-full font-sans text-xs font-bold uppercase tracking-wider transition-all duration-300 shadow-md hover:shadow-lg hover:scale-[1.03]">
+          Visit Us
+        </a>
+
+        <!-- Mobile Drawer Toggle Hamburger Button -->
+        <button id="mobile-menu-btn" class="p-2 -mr-1 text-primary hover:bg-surface-container-low rounded-lg md:hidden transition-colors" aria-label="Toggle navigation drawer">
+          <span class="material-symbols-outlined text-2xl">menu</span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- 2. Mobile Side Navigation Drawer (Sliding menu) -->
+  <div id="mobile-nav-backdrop" class="fixed inset-0 bg-primary-container/40 backdrop-blur-sm z-45 hidden opacity-0 transition-opacity duration-300"></div>
+  <div id="mobile-nav-drawer" class="fixed top-0 right-0 h-full w-[280px] bg-background z-50 shadow-2xl border-l border-outline-variant/20 transform translate-x-full transition-transform duration-300 ease-in-out">
+    <div class="flex flex-col h-full p-6 justify-between">
+      
+      <div>
+        <!-- Close Button & Logo -->
+        <div class="flex justify-between items-center pb-6 border-b border-outline-variant/10 mb-8">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary text-2xl">local_cafe</span>
+            <span class="font-serif font-bold text-lg text-primary">Hearth Menu</span>
+          </div>
+          <button id="mobile-menu-close" class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors">
+            <span class="material-symbols-outlined text-xl">close</span>
+          </button>
+        </div>
+
+        <!-- Links List -->
+        <nav class="flex flex-col gap-6">
+          <a href="#about" class="mobile-nav-link font-sans text-base font-semibold text-on-surface hover:text-primary flex items-center gap-3">
+            <span class="material-symbols-outlined text-secondary">info</span> About Us
+          </a>
+          <a href="#menu" class="mobile-nav-link font-sans text-base font-semibold text-on-surface hover:text-primary flex items-center gap-3">
+            <span class="material-symbols-outlined text-secondary">restaurant_menu</span> Our Menu
+          </a>
+          <a href="#gallery" class="mobile-nav-link font-sans text-base font-semibold text-on-surface hover:text-primary flex items-center gap-3">
+            <span class="material-symbols-outlined text-secondary">photo_library</span> Gallery
+          </a>
+          <a href="#commitment" class="mobile-nav-link font-sans text-base font-semibold text-on-surface hover:text-primary flex items-center gap-3">
+            <span class="material-symbols-outlined text-secondary">thumb_up</span> Commitment
+          </a>
+          <a href="#contact-section" class="mobile-nav-link font-sans text-base font-semibold text-on-surface hover:text-primary flex items-center gap-3">
+            <span class="material-symbols-outlined text-secondary">book_online</span> Reserve Table
+          </a>
+        </nav>
+      </div>
+
+      <!-- Drawer Contact details footer -->
+      <div class="pt-6 border-t border-outline-variant/10 flex flex-col gap-4">
+        <a href="tel:+15552782233" class="dynamic-tel-link font-sans text-sm font-semibold text-primary hover:underline flex items-center gap-2">
+          <span class="material-symbols-outlined text-secondary">call</span> Call +1 (555) ART-CAFE
+        </a>
+        <p class="font-sans text-xs text-on-surface-variant leading-relaxed">
+          123 Artisan Way, Heritage District<br/>
+          Daily: 7:00 AM - 9:00 PM
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 3. Main Content Container -->
+  <main class="pt-20">
+
+    <!-- Hero Section -->
+    <section class="relative px-6 py-12 md:py-24 overflow-hidden bg-gradient-to-b from-surface-container-low/40 to-background">
+      <div class="max-w-[1200px] mx-auto grid md:grid-cols-12 gap-12 items-center">
+        
+        <!-- Left Side Column (Creative Title & CTAs) -->
+        <div class="md:col-span-7 z-10 animate-on-scroll">
+          <span class="inline-flex items-center gap-2 bg-secondary-container/30 text-on-secondary-container text-xs font-bold uppercase tracking-widest px-4 py-2 rounded-full mb-6">
+            <span class="material-symbols-outlined text-sm leading-none">star</span> High-Class Coffee Roasters
+          </span>
+          <h2 class="font-serif text-5xl md:text-6xl text-primary font-bold leading-[1.1] mb-6 tracking-tight">
+            Every Cup <br/>Tells a Story.
+          </h2>
+          <p class="font-sans text-lg md:text-xl text-on-surface-variant mb-8 max-w-xl leading-relaxed">
+            Experience the exquisite art of handcrafted single-origin coffee, stone-ground matcha, and flaky bakery delights fresh out of our hearth in the heart of the historic district.
+          </p>
+
+          <!-- Core Call Buttons (Using tel: and WhatsApp Prefilled message) -->
+          <div class="flex flex-col sm:flex-row flex-wrap gap-4 items-stretch sm:items-center">
+            
+            <!-- Call Now Action Button -->
+            <a href="tel:+15552782233" class="dynamic-tel-link bg-primary hover:bg-primary-container text-on-primary px-8 py-4.5 rounded-full font-sans text-xs font-bold uppercase tracking-widest flex items-center justify-center gap-3 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-[1.03]">
+              <span class="material-symbols-outlined text-lg leading-none">call</span>
+              Call Now
+            </a>
+
+            <!-- WhatsApp Us Action Button -->
+            <a href="https://wa.me/15551234567?text=Hi%20Artisanal%20Hearth%21%20I%27d%20like%20to%20reserve%20a%20table%20or%20ask%20about%20your%20menu." class="dynamic-whatsapp-link bg-secondary hover:bg-secondary-container text-on-secondary px-8 py-4.5 rounded-full font-sans text-xs font-bold uppercase tracking-widest flex items-center justify-center gap-3 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-[1.03]">
+              <span class="material-symbols-outlined text-lg leading-none">chat</span>
+              WhatsApp Us
+            </a>
+
+          </div>
+        </div>
+
+        <!-- Right Side Column (Artisanal Coffee Imagery with badges) -->
+        <div class="md:col-span-5 relative mt-6 md:mt-0 animate-on-scroll" style="transition-delay: 200ms;">
+          <div class="relative rounded-2xl overflow-hidden shadow-[0_20px_50px_rgba(45,30,23,0.12)] h-[400px] md:h-[520px] group">
+            <img 
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" 
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5jV4kjw8jbjvWauGty7m--1NIqbrp9lVB2ipnvS7xRTiMdEXqcZDPJB8EbQf5vREwgi5SKuW9b9Z6i41-jJOKtdOGVGNJlUptpN6kj8UyKMe7BPCSnQKL1qePwpXQnkwD6s7HR-o6JvwpVXAlYvE0tkrDODEqQJnWMeEd-W_wE1WlqjzYjNbAsVMM1ynKLlykwwuKVPWbaE1uOo8aKVJ3p9Zx89NUDxd51QJeAkqvQIhwvKLOK4gU0A"
+              alt="Artisanal Latte on reclaimed wooden table" 
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-primary/30 to-transparent"></div>
+          </div>
+
+          <!-- Overlapping badge container -->
+          <div class="absolute -bottom-6 -left-6 bg-surface-container-high border border-outline-variant/30 p-5 rounded-2xl shadow-xl hidden sm:block">
+            <p class="font-serif text-xl font-bold italic text-primary leading-none">Est. 2014</p>
+            <p class="font-sans text-[10px] font-bold uppercase tracking-widest text-on-surface-variant mt-2">Handcrafted Daily</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- About Section ("The Art of Slow Living") -->
+    <section id="about" class="bg-surface-container-low py-20 px-6 border-y border-outline-variant/10">
+      <div class="max-w-[1200px] mx-auto">
+        <div class="grid md:grid-cols-2 gap-16 items-center">
+          
+          <!-- Image frame -->
+          <div class="relative h-[420px] rounded-3xl overflow-hidden shadow-xl group animate-on-scroll">
+            <img 
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" 
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuATs194X0IEKq4WYmXRj1JmpRKfmpeHd2CBHzXp2PVifrOgCU3ppJUQ2ewJP2zd5kyLoszWWRQfbMUs0cBgYIoXqHO_RlN3mzbgt1xzYh0dciJ6YagzZaCxib3NEKxxOKlWkGF02bk-1sv92rmYQ8YFrpar-xzWPoD51rrrfBONzyd56Ygd59vMwM39MvNnLOkZ8aFXIza-17OButcLoOXFu0umH5hIZv0VwySmBGDPUTnuObGn8fRY4g"
+              alt="Artisanal Hearth Cozy Rustic Cafe Interior" 
+            />
+          </div>
+
+          <!-- About Details column -->
+          <div class="animate-on-scroll" style="transition-delay: 150ms;">
+            <span class="text-xs font-bold uppercase tracking-widest text-secondary block mb-3">Our Philosophy</span>
+            <h3 class="font-serif text-4xl text-primary font-bold leading-tight mb-6">The Art of Slow Living</h3>
+            <p class="font-sans text-base text-on-surface-variant leading-relaxed mb-6">
+              At Artisanal Hearth, we believe that coffee is a ritual to be savored, not a rush. We source our coffee beans from single-origin microlots across Colombia and Ethiopia, carefully roasting them in-house in small batches to preserve every hint of caramel, blossom, and cocoa.
+            </p>
+            <p class="font-sans text-base text-on-surface-variant leading-relaxed mb-8">
+              Every single pastry is folded by hand in our bakery starting at 4:00 AM. When you visit us, you are joining a sanctuary of warmth, comfort, and community.
+            </p>
+
+            <!-- Mini features grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="bg-surface border border-outline-variant/10 p-5 rounded-2xl lift-card flex flex-col items-center text-center">
+                <span class="material-symbols-outlined text-secondary text-3xl mb-3">coffee</span>
+                <span class="font-sans text-xs font-bold text-primary uppercase tracking-wider">Fresh Brews</span>
+              </div>
+              <div class="bg-surface border border-outline-variant/10 p-5 rounded-2xl lift-card flex flex-col items-center text-center">
+                <span class="material-symbols-outlined text-secondary text-3xl mb-3">bakery_dining</span>
+                <span class="font-sans text-xs font-bold text-primary uppercase tracking-wider">Daily Baking</span>
+              </div>
+              <div class="bg-surface border border-outline-variant/10 p-5 rounded-2xl lift-card flex flex-col items-center text-center">
+                <span class="material-symbols-outlined text-secondary text-3xl mb-3">local_florist</span>
+                <span class="font-sans text-xs font-bold text-primary uppercase tracking-wider">Eco-Friendly</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Curated Menu Section (Interactive filtering) -->
+    <section id="menu" class="py-24 px-6">
+      <div class="max-w-[1200px] mx-auto">
+        
+        <!-- Header & Category tabs -->
+        <div class="text-center mb-16 animate-on-scroll">
+          <span class="text-xs font-bold uppercase tracking-widest text-secondary block mb-3">Taste Our Craft</span>
+          <h2 class="font-serif text-4xl text-primary font-bold leading-tight mb-4">Our Curated Menu</h2>
+          <p class="font-sans text-base text-on-surface-variant max-w-lg mx-auto mb-10 leading-relaxed">
+            Every cup and bite is prepared with precision. Select a category below to filter our fresh offerings.
+          </p>
+
+          <!-- Category filter scroll container -->
+          <div class="flex justify-start sm:justify-center items-center gap-3 overflow-x-auto pb-4 scrollbar-hide" id="menu-tabs-container">
+            <button data-category="all" class="bg-primary text-on-primary px-6 py-2.5 rounded-full font-sans text-sm font-bold whitespace-nowrap shadow-md transition-all duration-300 scale-105">
+              All Items
+            </button>
+            <button data-category="espresso" class="text-on-surface-variant px-6 py-2.5 rounded-full font-sans text-sm font-semibold whitespace-nowrap hover:bg-surface-variant/40 transition-all duration-300">
+              Espresso & Brews
+            </button>
+            <button data-category="lattes" class="text-on-surface-variant px-6 py-2.5 rounded-full font-sans text-sm font-semibold whitespace-nowrap hover:bg-surface-variant/40 transition-all duration-300">
+              Craft Lattes
+            </button>
+            <button data-category="pastries" class="text-on-surface-variant px-6 py-2.5 rounded-full font-sans text-sm font-semibold whitespace-nowrap hover:bg-surface-variant/40 transition-all duration-300">
+              Fresh Pastries
+            </button>
+            <button data-category="teas" class="text-on-surface-variant px-6 py-2.5 rounded-full font-sans text-sm font-semibold whitespace-nowrap hover:bg-surface-variant/40 transition-all duration-300">
+              Organic Teas
+            </button>
+          </div>
+        </div>
+
+        <!-- Dynamic Menu Items Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="menu-items-grid">
+          <!-- Populated dynamically via JavaScript in script.js -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Visual Hearth Gallery Section (Responsive bento/mosaic layout) -->
+    <section id="gallery" class="py-20 bg-surface-container-low/50 border-y border-outline-variant/10 px-6">
+      <div class="max-w-[1200px] mx-auto">
+        
+        <div class="text-center mb-12 animate-on-scroll">
+          <span class="text-xs font-bold uppercase tracking-widest text-secondary block mb-3">Moments Captured</span>
+          <h2 class="font-serif text-4xl text-primary font-bold leading-tight mb-2">Visual Hearth</h2>
+          <p class="font-sans text-sm text-on-surface-variant">A glimpse into our process, sourdough baking, and community coffee tables.</p>
+        </div>
+
+        <!-- Bento Grid Mosaic -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 animate-on-scroll">
+          
+          <!-- Large visual card spanning 2 vertical blocks -->
+          <div class="sm:col-span-2 sm:row-span-2 rounded-2xl overflow-hidden shadow-md gallery-zoom-container h-[420px] md:h-full relative group">
+            <img 
+              class="w-full h-full object-cover gallery-zoom-image" 
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4VmT5ce0q5klkDQP4uooUQi9ybpl2pbyN4hA4zCJSjZOJt3_-OoDA73yIGKdPhZw2Kyw3cj0RrwfxrkSVpSqKe1WS-KgNX_9aCnq6A2vQjYQ63p3tsZjdcLhjXW-hzmviLVrSMpQtZQ0O20HMShhYgLzyUk76V5BLTRs_xuuAoZraf1yyn1UOk7me8VGcYKbd3zg0jdFprLSKpPSxOhVDWVUbfrVNm4kZfDW2QoNMkinvJPQGw7O8-Q"
+              alt="Barista brewing gourmet coffee" 
+            />
+            <div class="absolute bottom-0 left-0 w-full p-6 bg-gradient-to-t from-primary/70 via-primary/30 to-transparent text-on-primary opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+              <span class="text-[10px] font-bold uppercase tracking-wider block mb-1 text-secondary-fixed">Live Craft</span>
+              <h5 class="font-serif text-lg font-bold">Small-Batch Pour Over</h5>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="rounded-2xl overflow-hidden shadow-md gallery-zoom-container h-56 relative group">
+            <img 
+              class="w-full h-full object-cover gallery-zoom-image" 
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuDj0KOUDKRNF4qMnGvT2rZfvW_FMumn8MmfbSCgrOsAgf-7KfU6Ur_exPBYLyI2IN5KG4Red0aPIRwVC-NkhiQEhGJ5JcJalPPA2NjC64ExlN5nfKWybu1ZP7IK6I-zGaAQ2PtWil19OiaKcjWFnseawKwe_mJoN1r0MmDxm_ea7zKf_iT4gcXLw3h85cZHhDDrHcD4hQo7dQxKU9hPkXE4kx_ThFVhetCzz91Cg8Si0KiTRWdGM_kkNQ"
+              alt="Raw specialty coffee beans sorting" 
+            />
+            <div class="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-primary/70 to-transparent text-on-primary opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+              <h5 class="font-serif text-sm font-bold">Single-Origin Roast Profile</h5>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="rounded-2xl overflow-hidden shadow-md gallery-zoom-container h-56 relative group">
+            <img 
+              class="w-full h-full object-cover gallery-zoom-image" 
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuBobsuR0kiPN10yBoMbshN_yn0SzQAa8vV22C9Va9qcYyG6kCxIdbYAKmnm_ypqitASLZhjI_NW6BbLL4P3veIysChyn6SJdYRTYLTLywnUCyAZOcxOY48AYFAYQWLJwvgeMG1ZOTyP0IgY-T5YX_HwR5Vxq9yYCcmJ3E1Mag4DuDgFzsxP7s2czOeg50TeM9gGjPBcJ32FuQwF_OVuRaiA3tuobew0KMpTfQS8SLKQIX4mgVWGPEgY_A"
+              alt="Cozy community study and work tables" 
+            />
+            <div class="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-primary/70 to-transparent text-on-primary opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+              <h5 class="font-serif text-sm font-bold">Slow Living Workspace</h5>
+            </div>
+          </div>
+
+          <!-- Large Horizontal card spanning 2 columns -->
+          <div class="sm:col-span-2 rounded-2xl overflow-hidden shadow-md gallery-zoom-container h-56 relative group">
+            <img 
+              class="w-full h-full object-cover gallery-zoom-image" 
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuAHwFQ8UfzMT8z4ZvMsD2kOobWXLQtmCD-in7JHG0H_LiZ5JaEQkDhE2bn4IyMvsbON2ODNgSiiq1C87p4YYGYKlbJuutOluimkkikFS7n3RKBB58b1EuDEE5ci38te_d6ehOJFFl3inH0iV9aFvfMt6BAO-gfPa7h8M0JQBP0ap8YWKV_3qVs5RUETfYTVg8Ckd7h-9FxOFutNOhXLTDzlgac_04SavJqt-vy67bcJelyRuk3s0JyajA"
+              alt="Delicious fresh pastries on display stand" 
+            />
+            <div class="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-primary/70 to-transparent text-on-primary opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+              <h5 class="font-serif text-sm font-bold">Handmade Croissants & Galettes</h5>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Why Choose Us / Our Commitment -->
+    <section id="commitment" class="py-24 px-6">
+      <div class="max-w-[1200px] mx-auto">
+        
+        <div class="text-center mb-16 animate-on-scroll">
+          <span class="text-xs font-bold uppercase tracking-widest text-secondary block mb-3">Our Promise</span>
+          <h2 class="font-serif text-4xl text-primary font-bold leading-tight mb-2">Our Commitments</h2>
+          <p class="font-sans text-sm text-on-surface-variant max-w-md mx-auto">We work directly with growers to bring the finest products to your plate and cup.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
+          
+          <!-- Commitment Card 1 -->
+          <div class="text-center p-8 rounded-2xl bg-surface-container-low border border-outline-variant/10 lift-card animate-on-scroll">
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-secondary-container/20 text-secondary mb-5 shadow-sm">
+              <span class="material-symbols-outlined text-3xl">psychology_alt</span>
+            </div>
+            <h5 class="font-serif text-xl font-bold text-primary mb-3">Ethical Sourcing</h5>
+            <p class="font-sans text-sm text-on-surface-variant leading-relaxed">Direct relationships with small coffee farmers to guarantee fair pay and sustainable practices.</p>
+          </div>
+
+          <!-- Commitment Card 2 -->
+          <div class="text-center p-8 rounded-2xl bg-surface-container-low border border-outline-variant/10 lift-card animate-on-scroll" style="transition-delay: 100ms;">
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-secondary-container/20 text-secondary mb-5 shadow-sm">
+              <span class="material-symbols-outlined text-3xl">restaurant</span>
+            </div>
+            <h5 class="font-serif text-xl font-bold text-primary mb-3">Pure Ingredients</h5>
+            <p class="font-sans text-sm text-on-surface-variant leading-relaxed">Only organic whole milk, natural honey sweeteners, and pure French butter inside our dough.</p>
+          </div>
+
+          <!-- Commitment Card 3 -->
+          <div class="text-center p-8 rounded-2xl bg-surface-container-low border border-outline-variant/10 lift-card animate-on-scroll" style="transition-delay: 200ms;">
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-secondary-container/20 text-secondary mb-5 shadow-sm">
+              <span class="material-symbols-outlined text-3xl">chair</span>
+            </div>
+            <h5 class="font-serif text-xl font-bold text-primary mb-3">Workspace Friendly</h5>
+            <p class="font-sans text-sm text-on-surface-variant leading-relaxed">Quiet library corners, high-speed fiber internet, and warm lights to fuel your creative work.</p>
+          </div>
+
+          <!-- Commitment Card 4 -->
+          <div class="text-center p-8 rounded-2xl bg-surface-container-low border border-outline-variant/10 lift-card animate-on-scroll" style="transition-delay: 300ms;">
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-secondary-container/20 text-secondary mb-5 shadow-sm">
+              <span class="material-symbols-outlined text-3xl">workspace_premium</span>
+            </div>
+            <h5 class="font-serif text-xl font-bold text-primary mb-3">Sensory Mastery</h5>
+            <p class="font-sans text-sm text-on-surface-variant leading-relaxed">Each drink is scientifically dialed-in to achieve perfect milk temperature and extraction.</p>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-24 bg-surface-container-high/60 px-6 border-y border-outline-variant/10">
+      <div class="max-w-[1200px] mx-auto">
+        
+        <h2 class="font-serif text-4xl text-primary font-bold text-center mb-16 animate-on-scroll">Customer Stories</h2>
+
+        <div class="grid md:grid-cols-3 gap-8">
+          
+          <!-- Review 1 -->
+          <div class="bg-surface p-8 rounded-2xl shadow-sm border border-outline-variant/10 relative flex flex-col justify-between animate-on-scroll">
+            <span class="material-symbols-outlined absolute -top-4 left-6 text-secondary/30 text-5xl leading-none">format_quote</span>
+            <div>
+              <div class="flex gap-1 text-secondary mb-4">
+                <span class="material-symbols-outlined fill-1">star</span>
+                <span class="material-symbols-outlined fill-1">star</span>
+                <span class="material-symbols-outlined fill-1">star</span>
+                <span class="material-symbols-outlined fill-1">star</span>
+                <span class="material-symbols-outlined fill-1">star</span>
+              </div>
+              <p class="font-sans text-base text-on-surface-variant italic leading-relaxed mb-6">
+                "The Velvet Latte is easily the best drink in the city. The atmosphere is so calming and beautifully lit; it's my absolute go-to spot for morning writing sessions."
+              </p>
+            </div>
+            <div class="flex items-center gap-4 border-t border-outline-variant/15 pt-4 mt-4">
+              <div class="w-12 h-12 rounded-full overflow-hidden bg-surface-container">
+                <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLu-zNi_1iVEIux2Ef2gsblbP8WoMA4hh1kpIJIxbknCAQuKfqTdl85ErzL7YAwCo4ptofGvNjZoly8mSQvCAh29t2BdqAjL3eZkbLI2Ztw1OX-osmoqvmbSiWQyamP-Auy8jFoi0IIWV69plKpp14kCgInkuege51cBh-G0W__9RKrvupan7hz6CpTTy9w4YEGA5srjuf5Dta0ZrU1YYkSBmQ9JGSblgvH2UZslLSYuOf5uzx4ujnag" alt="Sarah J. Portrait" />
+              </div>
+              <div>
+                <p class="font-sans text-sm font-bold text-primary">Sarah J.</p>
+                <p class="text-xs text-on-surface-variant/70">Local Poet & Novelist</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Review 2 -->
+          <div class="bg-surface p-8 rounded-2xl shadow-sm border border-outline-variant/10 relative flex flex-col justify-between animate-on-scroll" style="transition-delay: 150ms;">
+            <span class="material-symbols-outlined absolute -top-4 left-6 text-secondary/30 text-5xl leading-none">format_quote</span>
+            <div>
+              <div class="flex gap-1 text-secondary mb-4">
+                <span class="material-symbols-outlined fill-1">star</span>
+                <span class="material-symbols-outlined fill-1">star</span>
+                <span class="material-symbols-outlined fill-1">star</span>
+                <span class="material-symbols-outlined fill-1">star</span>
+                <span class="material-symbols-outlined fill-1">star</span>
+              </div>
+              <p class="font-sans text-base text-on-surface-variant italic leading-relaxed mb-6">
+                "The attention to roast calibration is incredible. Even their basic double espresso has notes of stone fruits I didn't think possible in commercial café settings."
+              </p>
+            </div>
+            <div class="flex items-center gap-4 border-t border-outline-variant/15 pt-4 mt-4">
+              <div class="w-12 h-12 rounded-full overflow-hidden bg-surface-container">
+                <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqjhuYx6B7QzOB-zWDWXVR7aaVPmHEzSV1eeH18Rwn-jEnLTT4taLNTvQYhgTmTeXyRoRUBbJ88QxqKB1AlTfwesmHSDjTFu-U-ZQIOe6jKcyFFRJNghzumNv90y2QyCpX13IEAiJ2adh2BbnCLBFbnFikaP9FmhOKmSQjU1OGWouLtH7lEdSCsNZR1IBUOieQFlMzuz4kF3mfuhHvrBGzMKjGOhSSrY15y5oijCKUs65ajAV9NTPxWg" alt="Marcus T. Portrait" />
+              </div>
+              <div>
+                <p class="font-sans text-sm font-bold text-primary">Marcus T.</p>
+                <p class="text-xs text-on-surface-variant/70">Coffee Industry Analyst</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Review 3 -->
+          <div class="bg-surface p-8 rounded-2xl shadow-sm border border-outline-variant/10 relative flex flex-col justify-between animate-on-scroll" style="transition-delay: 300ms;">
+            <span class="material-symbols-outlined absolute -top-4 left-6 text-secondary/30 text-5xl leading-none">format_quote</span>
+            <div>
+              <div class="flex gap-1 text-secondary mb-4">
+                <span class="material-symbols-outlined fill-1">star</span>
+                <span class="material-symbols-outlined fill-1">star</span>
+                <span class="material-symbols-outlined fill-1">star</span>
+                <span class="material-symbols-outlined fill-1">star</span>
+                <span class="material-symbols-outlined fill-1">star</span>
+              </div>
+              <p class="font-sans text-base text-on-surface-variant italic leading-relaxed mb-6">
+                "Walking in here feels like stepping back into a cozy French manor. Sourdough pastries are completely out-of-this-world. The butter smell is heavenly."
+              </p>
+            </div>
+            <div class="flex items-center gap-4 border-t border-outline-variant/15 pt-4 mt-4">
+              <div class="w-12 h-12 rounded-full overflow-hidden bg-surface-container">
+                <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuClpp1arU68ay3AqvljpL6uUnRtTj47YKMhqd4U8rzSEzSrIlQ347mqZ8qSC9bjTG_-o2Hr8b1neiUoR_IAIVl4xgJI0mfNhW4s6uWh9NdfvwiXaQbWkDIbuy4YK4dH4963DG2K1SmVrkkF1gksIfglqpTAxG8PonbrMNgTKewqFQpiK7VOvPorux3fsz8d1uQCsj4QgCkqBBzY43uTpSsewRtdcH1iHZN7LB4nZAPmb0GTUW6FuFRVpg" alt="Elena R. Portrait" />
+              </div>
+              <div>
+                <p class="font-sans text-sm font-bold text-primary">Elena R.</p>
+                <p class="text-xs text-on-surface-variant/70">Food & Design Writer</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Special Offer / Weekly Promotion Banner -->
+    <section class="px-6 py-12">
+      <div class="max-w-[1200px] mx-auto bg-primary rounded-3xl overflow-hidden relative min-h-[340px] flex items-center shadow-xl animate-on-scroll">
+        <!-- Semi-transparent overlay with a dark luxurious feeling -->
+        <div class="absolute inset-0 z-0">
+          <img 
+            class="w-full h-full object-cover opacity-25" 
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCzM18gWZ_zYHOmUqGYCcocGFXOwMvU204Qj6qaZm6KHRHEZoo82PMqV1mK36v21ndPwvXCRcN6uww1G30QxYfgT2yqTbLRS5Ntb47G2TCkJKgXmirdLW6ptG6z5AKUf7GvKWZZs1lv65BmgkD_QklB4OVv-p9NVtup8H5TEtT793UMc6G0MC2Ng5-3yYXokUh8GCRahI8RVur7zubYc4APPWNQrMHGo6wfChFgPwb43FzBsPQp4-cnjw"
+            alt="Overhead shot of pastries and coffees on a dark table" 
+          />
+          <div class="absolute inset-0 bg-gradient-to-r from-primary via-primary/80 to-transparent"></div>
+        </div>
+
+        <div class="relative z-10 p-8 sm:p-14 max-w-2xl text-left">
+          <span class="bg-secondary-container text-on-secondary-container px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider mb-4 inline-block shadow-sm">
+            Friday Special
+          </span>
+          <h3 class="font-serif text-4xl sm:text-5xl text-on-primary font-bold leading-tight mb-4">Buy 1 Get 1 Free <br/>Every Single Friday</h3>
+          <p class="text-on-primary/80 font-sans text-base mb-8 max-w-lg leading-relaxed">
+            Double the handcrafted excellence, double the cozy moments. Invite a close friend, colleague, or loved one to experience the slow-living coffee aesthetic with you. Applies to all signature espresso brews and craft lattes.
+          </p>
+          <a href="#contact-section" class="inline-flex items-center gap-3 bg-background hover:bg-surface-container-high text-primary px-8 py-4 rounded-full font-sans text-xs font-bold uppercase tracking-wider shadow-lg transition-all duration-300 hover:scale-[1.03]">
+            <span class="material-symbols-outlined text-lg leading-none">local_cafe</span> Reserve Your Table Now
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visit & Contact Reservation Form Section -->
+    <section id="contact-section" class="py-24 px-6 bg-gradient-to-b from-background to-surface-container-low/30">
+      <div class="max-w-[1200px] mx-auto">
+        <div class="grid md:grid-cols-12 gap-16 items-start">
+          
+          <!-- Left Column: Contact details details -->
+          <div class="md:col-span-5 animate-on-scroll">
+            <span class="text-xs font-bold uppercase tracking-widest text-secondary block mb-3">Visit Us</span>
+            <h2 class="font-serif text-4xl text-primary font-bold mb-8">Visit the Hearth</h2>
+            
+            <div class="flex flex-col gap-5">
+              
+              <!-- Block: Phone -->
+              <div class="flex items-center gap-5 p-5 rounded-2xl bg-surface-container border border-outline-variant/10 lift-card">
+                <div class="w-12 h-12 rounded-xl bg-primary flex items-center justify-center text-on-primary shrink-0 shadow-sm">
+                  <span class="material-symbols-outlined text-xl">phone</span>
+                </div>
+                <div>
+                  <p class="font-sans text-[10px] font-bold uppercase tracking-widest text-on-surface-variant/70">Phone Line</p>
+                  <a href="tel:+15552782233" class="dynamic-tel-link font-sans text-lg font-bold text-primary hover:underline">+1 (555) ART-CAFE</a>
+                </div>
+              </div>
+
+              <!-- Block: WhatsApp -->
+              <div class="flex items-center gap-5 p-5 rounded-2xl bg-surface-container border border-outline-variant/10 lift-card">
+                <div class="w-12 h-12 rounded-xl bg-secondary flex items-center justify-center text-on-secondary shrink-0 shadow-sm">
+                  <span class="material-symbols-outlined text-xl">chat</span>
+                </div>
+                <div>
+                  <p class="font-sans text-[10px] font-bold uppercase tracking-widest text-on-surface-variant/70">WhatsApp Message</p>
+                  <a href="https://wa.me/15551234567?text=Hi%20Artisanal%20Hearth%21%20I%27d%20like%20to%20reserve%20a%20table%20or%20ask%20about%20your%20menu." class="dynamic-whatsapp-link font-sans text-lg font-bold text-primary hover:underline">+1 (555) 123-4567</a>
+                </div>
+              </div>
+
+              <!-- Block: Address -->
+              <div class="flex items-center gap-5 p-5 rounded-2xl bg-surface-container border border-outline-variant/10 lift-card">
+                <div class="w-12 h-12 rounded-xl bg-primary-container flex items-center justify-center text-on-primary shrink-0 shadow-sm">
+                  <span class="material-symbols-outlined text-xl">location_on</span>
+                </div>
+                <div>
+                  <p class="font-sans text-[10px] font-bold uppercase tracking-widest text-on-surface-variant/70">Our Address</p>
+                  <p class="font-sans text-base font-bold text-primary">123 Artisan Way, Heritage District</p>
+                </div>
+              </div>
+
+              <!-- Block: Hours -->
+              <div class="flex items-center gap-5 p-5 rounded-2xl bg-surface-container border border-outline-variant/10 lift-card">
+                <div class="w-12 h-12 rounded-xl bg-tertiary flex items-center justify-center text-on-tertiary shrink-0 shadow-sm">
+                  <span class="material-symbols-outlined text-xl">schedule</span>
+                </div>
+                <div>
+                  <p class="font-sans text-[10px] font-bold uppercase tracking-widest text-on-surface-variant/70">Opening Hours</p>
+                  <p class="font-sans text-base font-bold text-primary">Daily: 7:00 AM - 9:00 PM</p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive Reservation/Inquiry Form & Embedded Map card -->
+          <div class="md:col-span-7 bg-surface-container-low border border-outline-variant/15 p-8 rounded-3xl shadow-xl relative animate-on-scroll" style="transition-delay: 150ms;">
+            
+            <!-- Reservation Form Content -->
+            <form id="cafe-inquiry-form" class="space-y-6">
+              <h3 class="font-serif text-2xl text-primary font-bold mb-2">Book a Table / Inquire</h3>
+              <p class="font-sans text-sm text-on-surface-variant mb-6 leading-relaxed">
+                Whether you want to pre-order a morning pastry bundle, ask about vegan milk options, or book our study lounge, fill out this quick form and we'll reply right back.
+              </p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <!-- Field: Name -->
+                <div class="flex flex-col">
+                  <label for="form-name" class="font-sans text-[10px] font-bold uppercase tracking-wider text-primary mb-2">Your Name *</label>
+                  <input 
+                    type="text" 
+                    id="form-name" 
+                    required 
+                    placeholder="e.g. Eleanor Vance" 
+                    class="bg-surface border border-outline-variant/30 rounded-xl px-4 py-3 text-sm focus:border-secondary focus:ring-1 focus:ring-secondary/50 outline-none transition-all"
+                  />
+                </div>
+
+                <!-- Field: Email -->
+                <div class="flex flex-col">
+                  <label for="form-email" class="font-sans text-[10px] font-bold uppercase tracking-wider text-primary mb-2">Your Email *</label>
+                  <input 
+                    type="email" 
+                    id="form-email" 
+                    required 
+                    placeholder="eleanor@example.com" 
+                    class="bg-surface border border-outline-variant/30 rounded-xl px-4 py-3 text-sm focus:border-secondary focus:ring-1 focus:ring-secondary/50 outline-none transition-all"
+                  />
+                </div>
+              </div>
+
+              <!-- Field: Request Category -->
+              <div class="flex flex-col">
+                <label for="form-service" class="font-sans text-[10px] font-bold uppercase tracking-wider text-primary mb-2">Inquiry Type</label>
+                <select 
+                  id="form-service" 
+                  class="bg-surface border border-outline-variant/30 rounded-xl px-4 py-3 text-sm focus:border-secondary focus:ring-1 focus:ring-secondary/50 outline-none transition-all"
+                >
+                  <option value="Table Booking">Table Reservation (Cozy study / group)</option>
+                  <option value="Menu Question">Menu Question / Dietary / Vegan Options</option>
+                  <option value="Private Event">Boutique Catering / Private Events</option>
+                  <option value="Special Reserve">Pre-order Coffee Beans / Pastries</option>
+                </select>
+              </div>
+
+              <!-- Field: Custom Message -->
+              <div class="flex flex-col">
+                <label for="form-message" class="font-sans text-[10px] font-bold uppercase tracking-wider text-primary mb-2">Your Message *</label>
+                <textarea 
+                  id="form-message" 
+                  required 
+                  rows="4" 
+                  placeholder="Tell us what you'd like to ask or specify your desired reservation date and time..." 
+                  class="bg-surface border border-outline-variant/30 rounded-xl px-4 py-3 text-sm focus:border-secondary focus:ring-1 focus:ring-secondary/50 outline-none transition-all"
+                ></textarea>
+              </div>
+
+              <button 
+                type="submit" 
+                class="w-full bg-primary hover:bg-primary-container text-on-primary py-4 rounded-xl font-sans text-xs font-bold uppercase tracking-widest transition-all duration-300 shadow-md hover:shadow-lg hover:scale-[1.01]"
+              >
+                Send Message / Request
+              </button>
+            </form>
+
+            <!-- Positive success feedback container (Revealed via JS) -->
+            <div id="form-success-container" class="hidden text-center py-10 space-y-6">
+              <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto text-3xl shadow-sm">
+                ✓
+              </div>
+              <h3 class="font-serif text-3xl text-primary font-bold">Request Received</h3>
+              <p id="success-msg" class="font-sans text-base text-on-surface-variant max-w-md mx-auto leading-relaxed">
+                Thank you! We've received your request. Our coordinator will email or call you shortly.
+              </p>
+              <button 
+                id="form-reset-btn" 
+                class="bg-primary/5 hover:bg-primary/10 text-primary px-6 py-2.5 rounded-full font-sans text-xs font-bold uppercase tracking-wider transition-all"
+              >
+                Submit Another Request
+              </button>
+            </div>
+
+            <!-- Beautifully integrated elegant vector map block inside container to maximize utility -->
+            <div class="mt-8 pt-8 border-t border-outline-variant/15">
+              <div class="rounded-2xl overflow-hidden shadow-inner h-52 relative border border-outline-variant/20 group map-placeholder">
+                <!-- Leaflet / Custom map representation with visual coordinates -->
+                <div class="absolute inset-0 bg-secondary/5 flex flex-col items-center justify-center p-6 text-center">
+                  <span class="material-symbols-outlined text-primary/40 text-4xl mb-2">explore</span>
+                  <p class="font-serif text-lg font-bold text-primary">Map Location: Heritage District</p>
+                  <p class="font-sans text-xs text-on-surface-variant max-w-xs leading-relaxed mt-1">
+                    123 Artisan Way, City Center (Adjacent to the Memorial Park Conservatory).
+                  </p>
+                  <a href="https://maps.google.com/?q=123+Artisan+Way+Heritage+District" target="_blank" class="mt-4 inline-flex items-center gap-1.5 bg-primary/10 hover:bg-primary/20 text-primary px-4 py-1.5 rounded-full font-sans text-[10px] font-bold uppercase tracking-wider transition-colors">
+                    <span class="material-symbols-outlined text-xs">open_in_new</span> Open in Google Maps
+                  </a>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 4. Footer Section -->
+  <footer class="bg-primary text-on-primary w-full rounded-t-[2.5rem] mt-20 border-t border-outline-variant/10 shadow-[0_-10px_30px_rgba(45,30,23,0.04)]">
+    <div class="w-full px-6 py-16 flex flex-col md:flex-row justify-between items-start gap-12 max-w-[1200px] mx-auto">
+      
+      <!-- Left side bio -->
+      <div class="max-w-sm">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-10 h-10 rounded-xl bg-surface flex items-center justify-center text-primary shadow-sm">
+            <span class="material-symbols-outlined">local_cafe</span>
+          </div>
+          <span class="font-serif text-2xl font-bold tracking-tight text-on-primary">Artisanal Hearth</span>
+        </div>
+        <p class="font-sans text-sm text-on-primary/70 leading-relaxed mb-6">
+          Crafted for the slow-living enthusiast. Every bean we roast, every croissant we roll, every drop we extract is a testament to the beauty of deliberate workmanship.
+        </p>
+        <div class="flex gap-4">
+          <!-- Styled vector social link containers -->
+          <a href="#" class="w-9 h-9 rounded-full bg-on-primary/10 hover:bg-secondary hover:text-on-secondary flex items-center justify-center transition-all duration-300" aria-label="Visit our Instagram page">
+            <span class="material-symbols-outlined text-base">photo_camera</span>
+          </a>
+          <a href="#" class="w-9 h-9 rounded-full bg-on-primary/10 hover:bg-secondary hover:text-on-secondary flex items-center justify-center transition-all duration-300" aria-label="Visit our Facebook page">
+            <span class="material-symbols-outlined text-base">person</span>
+          </a>
+          <a href="#" class="w-9 h-9 rounded-full bg-on-primary/10 hover:bg-secondary hover:text-on-secondary flex items-center justify-center transition-all duration-300" aria-label="Find us on Yelp">
+            <span class="material-symbols-outlined text-base">star_rate</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Center navigation columns -->
+      <div class="grid grid-cols-2 gap-12 sm:gap-20">
+        <div class="flex flex-col gap-4">
+          <p class="font-sans text-xs font-bold text-secondary-container uppercase tracking-widest mb-2">Experience</p>
+          <a href="#about" class="text-on-primary/80 hover:text-secondary-container transition-colors font-sans text-sm font-semibold">About Us</a>
+          <a href="#menu" class="text-on-primary/80 hover:text-secondary-container transition-colors font-sans text-sm font-semibold">Curated Menu</a>
+          <a href="#gallery" class="text-on-primary/80 hover:text-secondary-container transition-colors font-sans text-sm font-semibold">Visual Gallery</a>
+          <a href="#commitment" class="text-on-primary/80 hover:text-secondary-container transition-colors font-sans text-sm font-semibold">Our Commitment</a>
+        </div>
+        <div class="flex flex-col gap-4">
+          <p class="font-sans text-xs font-bold text-secondary-container uppercase tracking-widest mb-2">Connect</p>
+          <a href="#contact-section" class="text-on-primary/80 hover:text-secondary-container transition-colors font-sans text-sm font-semibold">Reserve Lounge</a>
+          <a href="tel:+15552782233" class="dynamic-tel-link text-on-primary/80 hover:text-secondary-container transition-colors font-sans text-sm font-semibold">Call Hearth Line</a>
+          <a href="#" class="text-on-primary/80 hover:text-secondary-container transition-colors font-sans text-sm font-semibold">Feedback Box</a>
+          <a href="#" class="text-on-primary/80 hover:text-secondary-container transition-colors font-sans text-sm font-semibold">Privacy / Legal</a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Bottom copyrights bar -->
+    <div class="w-full border-t border-on-primary/10 py-8 px-6 text-center md:text-left">
+      <div class="max-w-[1200px] mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
+        <p class="font-sans text-xs text-on-primary/60">
+          © 2026 Artisanal Hearth Cafe. All rights reserved. Registered heritage business.
+        </p>
+        <p class="font-sans text-xs text-on-primary/60 flex items-center gap-1">
+          Made for the slow-living enthusiast with <span class="text-secondary-container font-bold">♥</span>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Link script.js containing interactive client functions -->
+  <script src="/script.js"></script>
+</body>
+</html>

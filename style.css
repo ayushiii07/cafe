@@ -1,0 +1,158 @@
+/* 
+  ARTISANAL HEARTH - Premium Cafe Website Stylesheet
+  ==================================================
+  This style sheet is written to be fully compatible with Tailwind CSS v4, 
+  and includes custom boutique design elements, typography setups, and animations.
+*/
+
+/* Import Tailwind v4 directives */
+@import "tailwindcss";
+
+/* Google Font Imports */
+@import url('https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+/* Configure Theme Variables under Tailwind v4 */
+@theme {
+  /* Font Families */
+  --font-serif: 'Libre Caslon Text', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+  /* Custom Warm Earth Theme Colors */
+  --color-primary: #43271a;          /* Rich Roasted Coffee Brown */
+  --color-on-primary: #ffffff;
+  --color-primary-container: #5c3d2e;
+  --color-on-primary-container: #d3a895;
+
+  --color-secondary: #7d562d;        /* Golden Caramel Honey */
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #ffca98;
+  --color-on-secondary-container: #7a532a;
+
+  --color-tertiary: #352d20;         /* Dark Wood Accent */
+  --color-on-tertiary: #ffffff;
+
+  --color-background: #fff8f6;       /* Warm Off-White / Cream */
+  --color-on-background: #271811;    /* Deep Cocoa / Soft Black */
+
+  --color-surface: #fff8f6;
+  --color-on-surface: #271811;
+  --color-on-surface-variant: #50443f;
+  
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #fff1eb;
+  --color-surface-container: #ffeae1;
+  --color-surface-container-high: #fee2d7;
+  --color-surface-container-highest: #f9ddd1;
+  
+  --color-accent-gold: #c5a880;      /* Soft Gold */
+  
+  /* Corner Radius Values */
+  --radius-xs: 0.25rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-2xl: 2rem;
+}
+
+/* Custom Base Styles */
+html {
+  font-family: var(--font-sans);
+  scroll-behavior: smooth;
+  background-color: var(--color-background);
+  color: var(--color-on-background);
+}
+
+h1, h2, h3, h4, .font-serif {
+  font-family: var(--font-serif);
+}
+
+/* Glassmorphism Navigation Bar with Backdrop Blur */
+.glass-nav {
+  background: rgba(255, 248, 246, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* Boutique "Lift" Card Effect */
+.lift-card {
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), 
+              box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1), 
+              border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lift-card:hover {
+  transform: translateY(-6px) scale(1.015);
+  box-shadow: 0 16px 36px rgba(45, 30, 23, 0.08);
+  border-color: rgba(125, 86, 45, 0.25);
+}
+
+/* Dotted Connection Leaders for Classic Editorial Menu Layout */
+.menu-leader {
+  flex-grow: 1;
+  border-bottom: 2px dotted rgba(80, 68, 63, 0.25);
+  margin: 0 12px;
+  position: relative;
+  top: -4px;
+}
+
+/* Custom Horizontal Scrollbar Concealer for Menu Categories */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Beautiful Fade-in / Rise-up Animations for Sections */
+.fade-in-section {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), 
+              transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fade-in-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Micro-interaction for Icon Rotation/Scale */
+.hover-icon-spin:hover .material-symbols-outlined {
+  transform: rotate(15deg) scale(1.1);
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Style for Interactive Image Gallery hover */
+.gallery-zoom-container {
+  position: relative;
+  overflow: hidden;
+}
+
+.gallery-zoom-image {
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gallery-zoom-container:hover .gallery-zoom-image {
+  transform: scale(1.08);
+}
+
+/* Elegant input underline style on focus */
+.custom-input {
+  border-bottom: 1px solid var(--color-on-surface-variant);
+  transition: border-color 0.3s ease;
+}
+
+.custom-input:focus {
+  outline: none;
+  border-color: var(--color-secondary);
+}
+
+/* Map frame custom loader */
+.map-placeholder {
+  background-image: radial-gradient(var(--color-surface-container-high) 20%, transparent 20%),
+                    radial-gradient(var(--color-surface-container-high) 20%, transparent 20%);
+  background-size: 8px 8px;
+  background-position: 0 0, 4px 4px;
+}
